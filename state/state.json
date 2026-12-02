@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "initialized_at": "2026-12-02T17:58:28.058969Z",
+  "videos": {
+    "-Dmkg_SaNpU": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "1hoYm2hxT3w": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "DBNgeGLkgtY": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "ILXjSnSteQw": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "NBukGZnR_CY": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "RfX6jHtV5WU": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "azAwvLT1yMc": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "bliaIm29rxs": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "cDBjbxcp5LE": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "iDSGHoJba78": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "rTX4mNdWV6E": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "syrBwypYnpE": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "t3cPm3rirPE": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "t_ViWP5drKU": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "x8puT3RJF3Y": {
+      "status": "skipped",
+      "attempts": 0,
+      "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    }
+  }
+}
