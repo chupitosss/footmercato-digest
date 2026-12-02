@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <id>yt:playlist:UULFrzDtXyuSBch2u_31JJj-Dw</id>
+ <yt:channelId>UCrzDtXyuSBch2u_31JJj-Dw</yt:channelId>
+ <title>Videos</title>
+ <entry>
+  <id>yt:video:DBNgeGLkgtY</id>
+  <yt:videoId>DBNgeGLkgtY</yt:videoId>
+  <title>Rebondissement pour Nico Williams au PSG, Barcola fait HALLUCINER l'Angleterre | JT Foot Mercato</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=DBNgeGLkgtY"/>
+  <published>2026-12-02T16:26:30+00:00</published>
+  <updated>2026-12-02T17:06:29+00:00</updated>
+  <media:group>
+   <media:title>Rebondissement pour Nico Williams au PSG</media:title>
+   <media:description>Au programme de ce JT Foot Mercato : le PSG voit une porte s'ouvrir pour Nico Williams.
+
+00:00 Les révélations de la presse anglaise
+05:50 Le PSG réouvre le dossier Nico Williams</media:description>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:bliaIm29rxs</id>
+  <yt:videoId>bliaIm29rxs</yt:videoId>
+  <title>Gros CLASH entre Mbappé et un streamer &amp; Neymar RÈGLE ses comptes | Revue de presse</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=bliaIm29rxs"/>
+  <published>2026-12-02T08:00:00+00:00</published>
+  <media:group>
+   <media:description></media:description>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:vruv_ZV66VY</id>
+  <yt:videoId>vruv_ZV66VY</yt:videoId>
+  <title>Griezmann au cœur d'une POLÉMIQUE #shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/vruv_ZV66VY"/>
+  <published>2026-12-02T12:00:00+00:00</published>
+ </entry>
+ <entry>
+  <id>yt:video:incomplete</id>
+  <title>Entrée sans videoId ni date</title>
+ </entry>
+</feed>

@@ -1,0 +1,70 @@
+name: Digest
+
+on:
+  schedule:
+    # Toutes les 15 min (GitHub peut retarder les crons de quelques minutes).
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Forcer le résumé d'une vidéo (ID YouTube). Vide = exécution normale."
+        required: false
+        default: ""
+
+# Une seule exécution à la fois : évite les doublons et les conflits sur state.json.
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # pour commiter state/state.json
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+      GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-3.6-flash' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      - name: Run
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          if [ -n "$VIDEO_ID" ]; then
+            uv run --no-dev python -m footmercato_digest --video-id "$VIDEO_ID"
+          else
+            uv run --no-dev python -m footmercato_digest
+          fi
+
+      - name: Persist state
+        if: always()
+        run: |
+          git config user.name "footmercato-digest[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(state): mise à jour des vidéos traitées"
+          git pull --rebase --quiet
+          git push
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ FootMercato Digest : le workflow a échoué. ${RUN_URL}"

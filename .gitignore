@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Secrets locaux : ne jamais commiter
+.env
+
+state/*.tmp
+
+# Réglages d’éditeur personnels
+.vscode/
