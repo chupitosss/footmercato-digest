@@ -38,6 +38,12 @@
       "updated_at": "2026-12-02T17:58:28.058969Z",
       "last_error": null
     },
+    "XzGzbusAcPM": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-03T19:16:52.004212Z",
+      "last_error": null
+    },
     "azAwvLT1yMc": {
       "status": "skipped",
       "attempts": 0,
@@ -84,6 +90,12 @@
       "status": "skipped",
       "attempts": 0,
       "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "uhFkcvKk8GY": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-03T19:16:52.004212Z",
       "last_error": null
     },
     "x8puT3RJF3Y": {
