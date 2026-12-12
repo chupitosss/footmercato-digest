@@ -32,6 +32,12 @@
       "updated_at": "2026-12-02T17:58:28.058969Z",
       "last_error": null
     },
+    "Ghpav1V5kuY": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-12T18:40:57.210073Z",
+      "last_error": null
+    },
     "IEsFxWt66OQ": {
       "status": "sent",
       "attempts": 1,
@@ -168,6 +174,12 @@
       "status": "skipped",
       "attempts": 0,
       "updated_at": "2026-12-02T17:58:28.058969Z",
+      "last_error": null
+    },
+    "tb1FagOloI0": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-12T18:40:57.210073Z",
       "last_error": null
     },
     "uhFkcvKk8GY": {
