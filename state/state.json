@@ -92,6 +92,12 @@
       "updated_at": "2026-12-13T23:11:15.941939Z",
       "last_error": null
     },
+    "RD02yMtigjs": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-18T15:30:30.089559Z",
+      "last_error": null
+    },
     "RfX6jHtV5WU": {
       "status": "skipped",
       "attempts": 0,
