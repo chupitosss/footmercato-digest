@@ -15,7 +15,7 @@ from datetime import UTC, datetime, timedelta
 import httpx
 
 from footmercato_digest.config import Settings
-from footmercato_digest.feed import fetch_feed
+from footmercato_digest.feed import FeedUnavailableError, fetch_feed
 from footmercato_digest.models import Video
 from footmercato_digest.notifier import ConsoleNotifier, Notifier, TelegramNotifier
 from footmercato_digest.pipeline import process_video, run
@@ -70,7 +70,15 @@ def main(argv: list[str] | None = None) -> int:
 
     with httpx.Client(timeout=settings.http_timeout_seconds, follow_redirects=True) as http:
         notifier = _build_notifier(settings, args.dry_run, http)
-        videos = fetch_feed(http, settings.feed_url)
+        try:
+            videos = fetch_feed(http, settings.feed_url)
+        except FeedUnavailableError as exc:
+            if not args.video_id:
+                # Panne passagère côté YouTube : rien n'est perdu, le prochain run rattrape.
+                log.warning("%s ; exécution ignorée, nouvel essai au prochain run", exc)
+                return 0
+            log.warning("%s ; résumé forcé sans les métadonnées du flux", exc)
+            videos = []
 
         if args.video_id:
             video = next(

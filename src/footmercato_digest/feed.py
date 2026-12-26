@@ -29,6 +29,14 @@ class FeedError(RuntimeError):
     pass
 
 
+class FeedUnavailableError(FeedError):
+    """Indisponibilité passagère du flux (5xx, 429, réseau) : le run suivant rattrapera."""
+
+
+# Codes que YouTube renvoie quand il est surchargé : temporaires par nature.
+_TRANSIENT_STATUS = frozenset({429, 500, 502, 503, 504})
+
+
 def parse_feed(xml: str | bytes) -> list[Video]:
     """Transforme le XML du flux en vidéos. Les entrées incomplètes sont ignorées."""
     try:
@@ -58,13 +66,22 @@ def parse_feed(xml: str | bytes) -> list[Video]:
 
 
 @retry(
-    retry=retry_if_exception_type(httpx.TransportError),
-    stop=stop_after_attempt(3),
-    wait=wait_exponential(multiplier=2, max=20),
+    retry=retry_if_exception_type(FeedUnavailableError),
+    stop=stop_after_attempt(4),
+    wait=wait_exponential(multiplier=5, max=30),  # ~5 s, 10 s, 20 s
     reraise=True,
 )
 def fetch_feed(client: httpx.Client, url: str) -> list[Video]:
-    response = client.get(url)
+    """Lève FeedUnavailableError si le flux reste indisponible après les retries,
+    FeedError pour une erreur durable (404, XML invalide…)."""
+    try:
+        response = client.get(url)
+    except httpx.TransportError as exc:
+        log.warning("Flux RSS injoignable : %s", exc)
+        raise FeedUnavailableError(f"Flux RSS injoignable : {exc}") from exc
+    if response.status_code in _TRANSIENT_STATUS:
+        log.warning("Flux RSS temporairement indisponible (HTTP %d)", response.status_code)
+        raise FeedUnavailableError(f"Flux RSS indisponible (HTTP {response.status_code})")
     if response.status_code != httpx.codes.OK:
         raise FeedError(f"Flux RSS indisponible (HTTP {response.status_code})")
     return parse_feed(response.content)

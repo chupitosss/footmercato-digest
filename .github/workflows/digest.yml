@@ -57,8 +57,15 @@ jobs:
           git add state/state.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -m "chore(state): mise à jour des vidéos traitées"
-          git pull --rebase --quiet
-          git push
+          # Le réseau du runner vers github.com a parfois des micro-coupures : on réessaie.
+          for attempt in 1 2 3; do
+            if git pull --rebase --quiet && git push; then
+              exit 0
+            fi
+            echo "::warning::Push de l'état échoué (essai ${attempt}/3), nouvel essai dans $((attempt * 10)) s"
+            sleep $((attempt * 10))
+          done
+          exit 1
 
       - name: Alert on failure
         if: failure()
