@@ -296,6 +296,12 @@
       "updated_at": "2026-12-04T18:45:46.452485Z",
       "last_error": null
     },
+    "ql25bx5r-iI": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-28T11:15:56.278192Z",
+      "last_error": null
+    },
     "rTX4mNdWV6E": {
       "status": "skipped",
       "attempts": 0,
