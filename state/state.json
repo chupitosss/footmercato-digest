@@ -2,6 +2,12 @@
   "version": 1,
   "initialized_at": "2026-12-02T17:58:28.058969Z",
   "videos": {
+    "-2hlY46mDGY": {
+      "status": "sent",
+      "attempts": 1,
+      "updated_at": "2026-12-29T19:54:10.760185Z",
+      "last_error": null
+    },
     "-Dmkg_SaNpU": {
       "status": "skipped",
       "attempts": 0,
