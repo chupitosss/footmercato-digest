@@ -176,6 +176,12 @@
       "updated_at": "2026-12-27T15:08:13.569621Z",
       "last_error": null
     },
+    "OgGyQms__cE": {
+      "status": "pending",
+      "attempts": 1,
+      "updated_at": "2026-12-30T15:40:32.859684Z",
+      "last_error": "ReadError: [Errno 104] Connection reset by peer"
+    },
     "RD02yMtigjs": {
       "status": "sent",
       "attempts": 1,
