@@ -27,10 +27,10 @@
       "last_error": null
     },
     "-vIJ37tjpgU": {
-      "status": "pending",
-      "attempts": 1,
-      "updated_at": "2026-12-31T16:54:56.757465Z",
-      "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      "status": "sent",
+      "attempts": 2,
+      "updated_at": "2026-12-31T22:26:51.387919Z",
+      "last_error": null
     },
     "1TIvR25KvFk": {
       "status": "sent",
